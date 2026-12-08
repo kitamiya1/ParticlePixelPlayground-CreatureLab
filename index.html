@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>生き物の比較実験</title>
+<style>
+  body { font: 16px/1.6 system-ui, -apple-system, sans-serif; margin: 0; padding: 20px; background: #0f1a1c; color: #e6eeee; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  p.lead { margin: 0 0 20px; color: #9fb3b3; font-size: 14px; }
+  a.exp { display: block; padding: 14px 16px; margin: 0 0 10px; border-radius: 10px; background: #1b2b2e; color: inherit; text-decoration: none; }
+  a.exp b { display: block; font-size: 17px; }
+  a.exp span { display: block; font-size: 13px; color: #9fb3b3; }
+</style>
+</head>
+<body>
+<h1>生き物の比較実験</h1>
+<p class="lead">本番とは別の公開先です。保存データは実験ごとに分かれていて、本番の進捗には触れません。</p>
+<div id="list">読み込み中…</div>
+<script>
+fetch('experiments.json', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (a) {
+  var el = document.getElementById('list'); el.textContent = '';
+  if (!a.length) { el.textContent = 'まだ実験はありません。'; return; }
+  a.forEach(function (e) {
+    var x = document.createElement('a'); x.className = 'exp'; x.href = 'exp/' + e.slug + '/' + e.entry;
+    var b = document.createElement('b'); b.textContent = e.title; x.appendChild(b);
+    if (e.note) { var n = document.createElement('span'); n.textContent = e.note; x.appendChild(n); }
+    var m = document.createElement('span'); m.textContent = e.slug + '・ビルド ' + e.built; x.appendChild(m);
+    el.appendChild(x);
+  });
+}).catch(function () { document.getElementById('list').textContent = '一覧を読めませんでした。'; });
+</script>
+</body>
+</html>
